@@ -19,8 +19,10 @@ import {
 import {
   Menu as MenuIcon,
   Dashboard as DashboardIcon,
+  Analytics as AnalyticsIcon,
   BubbleChart as GraphIcon,
   ThreeDRotation as Graph3DIcon,
+  Grain as CosmographIcon,
   Category as EntityIcon,
   EventNote as EpisodeIcon,
   Search as SearchIcon,
@@ -44,8 +46,10 @@ interface MenuItem {
 
 const menuItems: MenuItem[] = [
   { text: 'Dashboard', icon: <DashboardIcon />, path: '/' },
+  { text: 'Analytics', icon: <AnalyticsIcon />, path: '/analytics' },
   { text: 'Graph View', icon: <GraphIcon />, path: '/graph' },
   { text: '3D Graph View', icon: <Graph3DIcon />, path: '/graph3d' },
+  { text: 'Cosmograph', icon: <CosmographIcon />, path: '/cosmograph' },
   { text: 'Entities', icon: <EntityIcon />, path: '/entities' },
   { text: 'Episodes', icon: <EpisodeIcon />, path: '/episodes' },
   { text: 'Search', icon: <SearchIcon />, path: '/search' },

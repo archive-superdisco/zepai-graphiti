@@ -7,9 +7,19 @@
 - **Knowledge Graph Storage**: Store and retrieve complex relationships between entities
 - **Temporal Awareness**: Track when facts were created and their validity over time
 - **MCP Server Integration**: Seamless integration with Model Context Protocol
-- **Rich Frontend**: React-based UI with 3D graph visualization
+- **Advanced Visualization**: Multiple visualization options including:
+  - 3D Force Graph with react-force-graph
+  - Cosmograph high-performance visualization
+  - Analytics dashboard with real-time metrics
+  - Pattern detection and community analysis
+- **Rich Frontend**: React-based UI with enhanced Neo4j interface
 - **CLI Tool**: Command-line interface for managing the graph
 - **API Server**: FastAPI backend for REST operations
+- **Graph Analytics**: Built-in analytics including:
+  - Centrality measures
+  - Community detection
+  - Path analysis
+  - Temporal activity tracking
 
 ## 📁 Project Structure
 

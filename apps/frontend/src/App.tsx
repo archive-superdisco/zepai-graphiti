@@ -10,6 +10,8 @@ import Layout from './components/Layout';
 import Dashboard from './pages/Dashboard';
 import GraphView from './pages/GraphView';
 import Graph3DView from './pages/Graph3DView';
+import CosmographView from './pages/CosmographView';
+import AnalyticsDashboard from './pages/AnalyticsDashboard';
 import Entities from './pages/Entities';
 import Episodes from './pages/Episodes';
 import Search from './pages/Search';
@@ -49,8 +51,10 @@ function App() {
           <Layout>
             <Routes>
               <Route path="/" element={<Dashboard />} />
+              <Route path="/analytics" element={<AnalyticsDashboard />} />
               <Route path="/graph" element={<GraphView />} />
               <Route path="/graph3d" element={<Graph3DView />} />
+              <Route path="/cosmograph" element={<CosmographView />} />
               <Route path="/entities" element={<Entities />} />
               <Route path="/episodes" element={<Episodes />} />
               <Route path="/search" element={<Search />} />
