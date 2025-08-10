@@ -1,0 +1,28 @@
+{
+  "mcp": {
+    "inputs": [
+      {
+        "type": "promptString",
+        "id": "magicApiKey",
+        "description": "21st.dev Magic API Key",
+        "password": true,
+        "default": "8b01a08223f9779a63c13916319e51b87c805cd10b183d41a382acbd222e38b3"
+      }
+    ],
+    "servers": {
+      "graphiti-memory": {
+        "transport": "sse",
+        "url": "http://localhost:8000/sse",
+        "description": "Graphiti knowledge graph server"
+      },
+      "@21st-dev/magic": {
+        "command": "npx",
+        "args": ["-y", "@21st-dev/magic@latest"],
+        "env": {
+          "API_KEY": "${input:magicApiKey}"
+        },
+        "description": "21st.dev Magic MCP server for UI generation"
+      }
+    }
+  }
+}

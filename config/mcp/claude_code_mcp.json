@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "neo4j-graphiti": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/Users/rdmtv/Documents/claydev-local/Neo4j/neo4j-graphiti/graphiti/mcp_server",
+        "graphiti_mcp_server.py",
+        "--transport",
+        "stdio",
+        "--model",
+        "gpt-4o-mini"
+      ],
+      "env": {
+        "NEO4J_URI": "bolt://localhost:7687",
+        "NEO4J_USER": "neo4j",
+        "NEO4J_PASSWORD": "password",
+        "OPENAI_API_KEY": "your-openai-api-key-here"
+      }
+    },
+    "21st-dev-magic": {
+      "command": "npx",
+      "args": ["-y", "@21st-dev/magic@latest"],
+      "env": {
+        "API_KEY": "your-21st-dev-api-key-here"
+      }
+    }
+  }
+}
