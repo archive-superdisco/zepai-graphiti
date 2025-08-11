@@ -1,0 +1,22 @@
+<\!DOCTYPE html>
+<html>
+<head>
+    <title>Frontend Test</title>
+</head>
+<body>
+    <h1>Testing Frontend at http://localhost:5174</h1>
+    <iframe src="http://localhost:5174" width="100%" height="600" style="border: 1px solid black;"></iframe>
+    <script>
+        // Try to fetch and log any errors
+        fetch('http://localhost:5174')
+            .then(r => r.text())
+            .then(html => {
+                console.log('HTML Length:', html.length);
+                if (html.includes('error') || html.includes('Error')) {
+                    console.error('Found error in HTML');
+                }
+            })
+            .catch(err => console.error('Fetch error:', err));
+    </script>
+</body>
+</html>
