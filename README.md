@@ -2,17 +2,29 @@
 
 > A sophisticated knowledge graph system powered by Neo4j, designed for AI agents to maintain persistent, queryable memory with temporal awareness and relationship tracking.
 
-## 🚀 Features
+## 🚀 Recent Updates
+
+- ✨ **Modern UI Redesign**: Implemented 21st.dev-inspired modern sidebar with gradient styling
+- 🐳 **Docker Optimization**: Single Neo4j container policy with management script
+- 📁 **Project Organization**: Cleaned structure with archived old files
+- 🔗 **MCP Server Integration**: Fully integrated MCP server at `/graphiti/mcp_server/`
+- 🛡️ **Security**: Removed exposed API keys and improved credential management
+
+## 🎨 Features
 
 - **Knowledge Graph Storage**: Store and retrieve complex relationships between entities
 - **Temporal Awareness**: Track when facts were created and their validity over time
 - **MCP Server Integration**: Seamless integration with Model Context Protocol
+- **Modern UI**: 21st.dev-inspired interface with:
+  - Responsive collapsible sidebar
+  - Gradient styling and visual hierarchy
+  - Real-time connection status
+  - Mobile-responsive design
 - **Advanced Visualization**: Multiple visualization options including:
   - 3D Force Graph with react-force-graph
   - Cosmograph high-performance visualization
   - Analytics dashboard with real-time metrics
   - Pattern detection and community analysis
-- **Rich Frontend**: React-based UI with enhanced Neo4j interface
 - **CLI Tool**: Command-line interface for managing the graph
 - **API Server**: FastAPI backend for REST operations
 - **Graph Analytics**: Built-in analytics including:
@@ -26,15 +38,15 @@
 ```
 neo4j-graphiti/
 ├── apps/                    # Application components
-│   ├── frontend/           # React frontend with TypeScript
-│   ├── server/            # FastAPI backend server
-│   └── cli/              # Command-line interface
-├── packages/              # Shared packages
-│   ├── graphiti-core/    # Core Graphiti library
-│   └── mcp-server/       # MCP server implementation
-├── docs/                 # Documentation
-├── infrastructure/       # Infrastructure configuration
-└── tests/               # Test suites
+│   ├── frontend/           # React frontend with modern UI
+│   └── server/            # FastAPI backend server
+├── graphiti/              # Core Graphiti framework
+│   ├── graphiti_core/    # Core library
+│   └── mcp_server/       # MCP server implementation
+├── scripts/              # Management scripts
+│   └── manage-neo4j.sh   # Neo4j container management
+├── archive/              # Archived old/test files
+└── docs/                # Documentation
 ```
 
 ## 🛠️ Quick Start
@@ -78,7 +90,14 @@ pip install -r requirements.txt
 
 4. **Start Neo4j database**
 ```bash
-docker-compose up -d neo4j
+# Using our management script (recommended)
+./scripts/manage-neo4j.sh start
+
+# Or manually with Docker
+docker run -d --name neo4j-graphiti \
+  -p 7474:7474 -p 7687:7687 \
+  -e NEO4J_AUTH=neo4j/password \
+  neo4j:5.26.2
 ```
 
 5. **Run the applications**
@@ -129,14 +148,47 @@ Add to your Claude Desktop or VS Code configuration:
 - `delete_episode` - Remove memories
 - `clear_graph` - Reset the knowledge graph
 
+## 🐳 Neo4j Management
+
+We use a **single Neo4j container** policy to avoid confusion and resource waste.
+
+### Container Management Script
+
+```bash
+# Start Neo4j (creates container if needed)
+./scripts/manage-neo4j.sh start
+
+# Stop Neo4j
+./scripts/manage-neo4j.sh stop
+
+# Check status
+./scripts/manage-neo4j.sh status
+
+# Clean up old images
+./scripts/manage-neo4j.sh cleanup
+
+# Restart
+./scripts/manage-neo4j.sh restart
+```
+
+### Container Details
+- **Container Name**: `neo4j-graphiti`
+- **Version**: Neo4j 5.26.2
+- **Ports**: 7474 (HTTP), 7687 (Bolt)
+- **Credentials**: neo4j / password
+
+See [NEO4J_RULES.md](./NEO4J_RULES.md) for detailed container management rules.
+
 ## 📊 Frontend Features
 
+- **Modern UI Design**: 21st.dev-inspired interface with gradient styling
 - **Entity Management**: Create, view, and manage entities
 - **3D Graph Visualization**: Interactive 3D graph view
 - **Search Interface**: Natural language search
 - **Project Organization**: Group entities by projects
 - **Quick Memory Addition**: Rapid memory creation with aliases
 - **Timeline View**: Temporal visualization of facts
+- **Responsive Sidebar**: Collapsible navigation with tooltips
 
 ## 🔧 Development
 
