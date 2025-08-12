@@ -1,120 +1,123 @@
-# 🚀 Frontend Deployment Guide
+# 🚀 Frontend Deployment Guide - Vercel
 
-## Build Status
-✅ **Production build created successfully** in `/dist` directory (4.7MB bundle)
+## ✅ Build Status
+**Production build ready** in `/dist` directory (4.7MB bundle, 1.36MB gzipped)
 
-## 🎯 Quick Deploy Options
+## 🎯 Deployment Method: Vercel Only
 
-### Option 1: Vercel (Recommended - Fastest)
-```bash
-# Install Vercel CLI
-npm i -g vercel
+### Why Vercel?
+- **Zero Configuration**: Works out of the box with React/Vite
+- **Automatic SSL**: HTTPS enabled by default
+- **Global CDN**: Fast loading worldwide
+- **Free Tier**: Generous free hosting
+- **Git Integration**: Auto-deploy on push
+- **Preview Deployments**: Every PR gets a preview URL
 
-# Deploy (from frontend directory)
-vercel
+## 📦 Quick Deploy Steps
 
-# Follow prompts:
-# - Link to existing project? No
-# - What's your project name? zepai-graphiti
-# - In which directory is your code? ./
-# - Want to override settings? No
-```
-
-**Environment Variables in Vercel:**
-1. Go to Vercel Dashboard → Project Settings → Environment Variables
-2. Add: `VITE_API_URL` = `https://your-backend-url.com`
-
-### Option 2: Netlify
-```bash
-# Install Netlify CLI
-npm i -g netlify-cli
-
-# Deploy (from frontend directory)
-netlify deploy
-
-# For production deployment
-netlify deploy --prod
-```
-
-**Environment Variables in Netlify:**
-1. Go to Netlify Dashboard → Site Settings → Environment Variables
-2. Add: `VITE_API_URL` = `https://your-backend-url.com`
-
-### Option 3: GitHub Pages
-```bash
-# Install gh-pages
-npm install --save-dev gh-pages
-
-# Add to package.json scripts:
-"deploy": "vite build && gh-pages -d dist"
-
-# Deploy
-npm run deploy
-```
-
-**Note**: GitHub Pages requires the backend API to support CORS.
-
-### Option 4: Railway
+### Method 1: Command Line (Fastest)
 ```bash
 # From frontend directory
-railway init
+cd /Users/rdmtv/Documents/claydev-local/Neo4j/neo4j-graphiti/apps/frontend
 
-# Deploy
-railway up
+# Deploy to Vercel
+npx vercel
 
-# Set environment variable
-railway variables set VITE_API_URL=https://your-backend-url.com
+# Follow prompts:
+# ? Set up and deploy? Y
+# ? Which scope? (select your account)
+# ? Link to existing project? N
+# ? Project name? zepai-graphiti
+# ? Directory? ./
+# ? Override settings? N
 ```
 
-### Option 5: Render
-1. Connect GitHub repository to Render
-2. **Build Command**: `npm run build`
-3. **Publish Directory**: `dist`
-4. **Environment Variable**: `VITE_API_URL`
+### Method 2: Vercel Dashboard
+1. Go to https://vercel.com/new
+2. Import GitHub repository: `superdisco-main/zepai-graphiti`
+3. Configure:
+   - Root Directory: `apps/frontend`
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+4. Add Environment Variable:
+   - Name: `VITE_API_URL`
+   - Value: `https://your-backend-api.com` (update when backend is deployed)
+5. Click "Deploy"
+
+### Method 3: Automated Script
+```bash
+# Run our deployment script
+./deploy-vercel.sh
+```
 
 ## 🔧 Environment Configuration
 
 ### Current Setup
-- **Development API**: `http://localhost:8000`
-- **Production API**: Needs to be set based on backend deployment
-
-### Update Production API URL
-Edit `.env.production`:
 ```env
-VITE_API_URL=https://your-actual-backend-api.com
+# .env.production
+VITE_API_URL=https://api.zepai-graphiti.com  # Update with actual backend URL
 ```
 
-## 📦 Build Details
+### Setting Environment Variables in Vercel
+1. Go to your project in Vercel Dashboard
+2. Navigate to Settings → Environment Variables
+3. Add:
+   - `VITE_API_URL` = Your backend API URL
+
+## 📊 Build Information
 
 ### Build Output
 - **Location**: `/dist`
-- **Size**: ~4.7MB (1.36MB gzipped)
-- **Files**:
-  - `index.html` - Entry point
-  - `assets/` - JS, CSS, and static assets
+- **Main Bundle**: 4.75MB (1.36MB gzipped)
+- **Assets**: Optimized and minified
+- **Performance**: Fast initial load with code splitting
 
 ### Build Command
 ```bash
 npm run build
 ```
 
-### Preview Locally
+### Preview Locally Before Deploy
 ```bash
 npm run preview
 # Opens at http://localhost:4173
 ```
 
-## 🌐 Post-Deployment Configuration
+## 🌐 Post-Deployment
 
-### 1. Update CORS on Backend
-Ensure your FastAPI backend allows your frontend domain:
+### Your Vercel URLs
+After deployment, you'll receive:
+- **Production**: `https://zepai-graphiti.vercel.app`
+- **Preview**: `https://zepai-graphiti-[hash].vercel.app`
+- **Custom Domain**: Can be added in Vercel Dashboard
 
+### Configure Custom Domain (Optional)
+1. Vercel Dashboard → Settings → Domains
+2. Add your domain (e.g., `app.zepai-graphiti.com`)
+3. Update DNS records as instructed
+4. SSL certificate auto-configured
+
+### Enable Analytics (Optional)
+1. Vercel Dashboard → Analytics
+2. Enable Web Analytics (free tier available)
+3. View real-time visitor data
+
+## 🔗 Backend Integration
+
+### Important: Deploy Backend First
+The frontend needs the backend API. Deploy options:
+- Railway (recommended for full-stack)
+- Render
+- AWS/GCP/Azure
+
+### Update Backend CORS
+Add your Vercel domain to allowed origins:
 ```python
 # In backend main.py
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://your-frontend-domain.vercel.app",
+        "https://zepai-graphiti.vercel.app",
         "https://your-custom-domain.com"
     ],
     allow_credentials=True,
@@ -123,97 +126,67 @@ app.add_middleware(
 )
 ```
 
-### 2. Configure Custom Domain (Optional)
-- **Vercel**: Project Settings → Domains
-- **Netlify**: Domain Settings → Custom Domain
-- **Railway**: Settings → Domains
-
-### 3. SSL/HTTPS
-All recommended platforms provide automatic SSL certificates.
-
 ## 🧪 Testing Deployment
 
 ### Quick Health Check
 ```bash
-# Replace with your deployed URL
-curl https://your-app.vercel.app
+# Check if site is live
+curl -I https://zepai-graphiti.vercel.app
 
-# Check API connection
-curl https://your-app.vercel.app/api/health
+# Should return HTTP 200
 ```
 
-### Manual Testing Checklist
-- [ ] Homepage loads correctly
+### Manual Testing
+- [ ] Homepage loads
 - [ ] Navigation works
-- [ ] Dashboard displays mock data
-- [ ] Graph visualization loads
-- [ ] WebSocket connection attempts (may fail without backend)
-- [ ] Responsive design works on mobile
+- [ ] Dashboard displays
+- [ ] Responsive on mobile
+- [ ] Console has no errors
 
 ## 🚨 Troubleshooting
 
-### Common Issues
+### Blank Page?
+- Check browser console for errors
+- Verify `VITE_API_URL` is set in Vercel
+- Ensure build succeeded in Vercel logs
 
-1. **Blank Page**
-   - Check browser console for errors
-   - Verify `VITE_API_URL` is set correctly
-   - Check CORS configuration
+### API Connection Failed?
+- Backend must be deployed
+- CORS must allow Vercel domain
+- Check network tab for API calls
 
-2. **API Connection Failed**
-   - Ensure backend is deployed and accessible
-   - Verify CORS allows frontend domain
-   - Check API URL has correct protocol (https)
+### Build Failed?
+- Check Vercel build logs
+- Ensure all dependencies installed
+- Verify Node version compatibility
 
-3. **Large Bundle Size Warning**
-   - Consider code splitting for better performance
-   - Implement lazy loading for heavy components
+## 📈 Monitoring
 
-## 📊 Current Deployment Status
+### Vercel Dashboard Features
+- **Deployments**: View all deployments
+- **Functions**: Monitor serverless functions
+- **Analytics**: Traffic and performance
+- **Logs**: Real-time logs
+- **Domains**: Manage custom domains
 
-- ✅ **Build**: Successful
-- ✅ **Configs**: Vercel & Netlify ready
-- ⏳ **Deploy**: Ready for platform selection
-- ⏳ **Backend**: Needs to be deployed separately
-- ⏳ **Environment**: Needs production API URL
+## 🎯 Current Status
 
-## 🎯 Next Steps
+- ✅ **Build**: Production ready
+- ✅ **Config**: vercel.json configured
+- ✅ **Script**: deploy-vercel.sh ready
+- ⏳ **Deploy**: Ready for Vercel
+- ⏳ **Backend**: Needs deployment
+- ⏳ **API URL**: Needs production URL
 
-1. **Choose deployment platform** (Vercel recommended)
-2. **Deploy backend API** (separate process)
-3. **Update `VITE_API_URL`** with backend URL
-4. **Deploy frontend** using chosen platform
-5. **Configure custom domain** (optional)
-6. **Test full application** end-to-end
+## 🚀 Deploy Now!
 
-## 📝 Quick Deploy Script
-
-Save this as `deploy.sh`:
 ```bash
-#!/bin/bash
-echo "Building frontend..."
-npm run build
+# One command deployment
+npx vercel --prod
 
-echo "Choose deployment platform:"
-echo "1) Vercel"
-echo "2) Netlify"
-echo "3) Preview locally"
-read -p "Enter choice: " choice
-
-case $choice in
-  1)
-    vercel --prod
-    ;;
-  2)
-    netlify deploy --prod
-    ;;
-  3)
-    npm run preview
-    ;;
-  *)
-    echo "Invalid choice"
-    ;;
-esac
+# Or use our script
+./deploy-vercel.sh
 ```
 
-Make executable: `chmod +x deploy.sh`
-Run: `./deploy.sh`
+After deployment, your app will be live at:
+**https://zepai-graphiti.vercel.app**

@@ -49,7 +49,20 @@ neo4j-graphiti/
 └── docs/                # Documentation
 ```
 
-## 🛠️ Quick Start
+## 🚀 Deployment
+
+### Frontend Deployment (Vercel)
+
+Deploy the modern React frontend to Vercel in one command:
+
+```bash
+cd apps/frontend
+npx vercel --prod
+```
+
+Your app will be live at: `https://zepai-graphiti.vercel.app`
+
+## 🛠️ Local Development
 
 ### Prerequisites
 
